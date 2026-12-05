@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Portal">
+<title>Portal</title><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<style>main{height:100dvh;display:flex;flex-direction:column;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));max-width:460px;margin:auto}
+#who{display:flex;flex-wrap:wrap;gap:6px}#who span{border:2px solid #141414;padding:3px 8px}#who i{display:inline-block;width:8px;height:8px;background:#2fae7a;margin-right:6px}
+#log{flex:1;overflow:auto;border:2px solid #141414;padding:10px}a{color:inherit}</style></head><body>
+<main><div class="row" style="justify-content:space-between"><h1>Portal</h1><a href="index.html">enter world</a></div>
+<div id="who"></div><div id="log"></div><form class="row" id="f"><input id="i" maxlength="140" placeholder="say something"><button>Send</button></form><p class="dim" id="st"></p></main>
+<script src="config.js"></script><script src="net.js"></script>
+<script>
+const $=id=>document.getElementById(id),{esc}=Portal,me=Portal.me();
+if(!me.name)me.name=(prompt('Your name?')||'friend').slice(0,12);
+me.code=Portal.cleanCode(Portal.query.get('world')||me.code);Portal.save(me);
+let net;function paint(){if(!net)return;
+ const on=net.online().filter(e=>e[0]!=me.id);
+ $('who').innerHTML=on.map(e=>`<span><i></i>${esc(e[1].name)}</span>`).join('')||'<span class="dim">nobody else here right now</span>';
+ const h=net.chat().map(m=>`<p class="msg"><b>${esc(m.n)}</b>${esc(m.m)}</p>`).join('');
+ if(h!==$('log').dataset.h){$('log').dataset.h=h;$('log').innerHTML=h||'<p class="dim">The portal is quiet.</p>';$('log').scrollTop=1e6}}
+net=Portal.connect(me.code,paint,s=>$('st').textContent='world '+me.code+', '+s);
+// the portal counts as being online
+function beat(){if(!document.hidden)net.update({['players/'+me.id]:{name:me.name,color:me.color,x:-999,y:-999,t:net.stamp}})}
+beat();setInterval(beat,5000);setInterval(paint,2000);
+$('f').onsubmit=e=>{e.preventDefault();net.say(me.name,$('i').value);$('i').value='';paint()};
+</script></body></html>

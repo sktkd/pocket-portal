@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>PocketPortal</title><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<style>
+#cols,#box .ed{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cols canvas,#box .ed canvas{grid-column:1/-1;justify-self:center}
+#cols button,.ed button{font-size:11px;padding:6px}
+#box>*{flex:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+#top{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#goal,#info{background:#fff;border:2px solid #141414;padding:7px 9px}
+#goal:empty,#info:empty{display:none}
+#info{font-size:11px;align-self:flex-start;padding:3px 7px}
+#bar{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between;align-items:flex-end}
+#act{margin-left:auto;max-width:60%}
+#feed{position:fixed;left:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:80%;pointer-events:none;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+#feed div{background:#fffe;border:1px solid #141414;padding:2px 7px;font-size:12px}
+#log{height:200px;overflow:auto;border:1px solid #ddd;padding:8px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="top"><div id="goal"></div><div id="info"></div></div>
+<div id="feed"></div>
+<div id="bar"><button id="chatb">Chat</button><button id="menub">Menu</button><button id="act" hidden></button></div>
+<div class="over" id="join"><form class="card" id="jf">
+<h1>PocketPortal</h1><p>A tiny world with a window into your friend's.</p>
+<input id="nm" placeholder="your name" maxlength="12" required>
+<label class="dim">world code (same code = same world)<input id="cd" maxlength="24"></label>
+<div id="cols"></div>
+<button>Step through</button>
+<p class="dim">Tap the ground to walk. Tap a thing to use it. Arrows / WASD and Space also work.</p>
+</form></div>
+<div class="over" id="dlg" hidden><div class="card" id="box"></div></div>
+<div class="over" id="chat" hidden><div class="card"><h2>The portal</h2><div id="log"></div>
+<form class="row" id="cf"><input id="ci" maxlength="140" placeholder="say something"><button>Send</button></form>
+<button id="cx">Close</button></div></div>
+<script src="config.js"></script><script src="net.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>

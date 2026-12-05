@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "worlds": {
+      "$code": {
+        ".read": "$code.length <= 24",
+        "players": { "$id": { ".write": true, "name": { ".validate": "newData.isString() && newData.val().length <= 12" } } },
+        "huts": { "$id": { ".write": true } },
+        "quest": { ".write": true },
+        "chat": { "$id": { ".write": true, ".validate": "newData.hasChildren(['n','m','t']) && newData.child('m').isString() && newData.child('m').val().length <= 140 && newData.child('n').val().length <= 12" } }
+      }
+    }
+  }
+}
