@@ -42,7 +42,7 @@ function connect(code,onChange,onStatus){
   api.online=()=>Object.entries(state.players||{}).filter(([,p])=>p&&p.name&&api.now()-p.t<20000);
   api.chat=()=>Object.entries(state.chat||{}).sort((a,b)=>a[0]<b[0]?-1:1).map(e=>e[1]).filter(m=>m&&m.m);
   api.say=(name,text)=>{text=text.trim().slice(0,140);if(!text)return;
-    const o={};o['chat/'+Date.now().toString(36)+rid()]={n:name,m:text,t:api.stamp};
+    const o={},msg={n:name,m:text,t:api.stamp},look=me().look;if(look)msg.l=look;o['chat/'+Date.now().toString(36)+rid()]=msg;
     const keys=Object.keys(state.chat||{}).sort();keys.slice(0,Math.max(0,keys.length-39)).forEach(k=>o['chat/'+k]=null);
     return api.update(o)};
   return api;
