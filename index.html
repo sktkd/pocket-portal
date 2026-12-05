@@ -17,7 +17,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated
 #act{margin-left:auto;max-width:60%}
 #feed{position:fixed;left:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:80%;pointer-events:none;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 #feed div{background:#fffe;border:1px solid #141414;padding:2px 7px;font-size:12px}
-#log{height:200px;overflow:auto;border:1px solid #ddd;padding:8px}
+#chat{position:fixed;left:8px;bottom:calc(64px + env(safe-area-inset-bottom));width:min(290px,78vw);display:flex;flex-direction:column;gap:6px;padding:8px;background:#fffffff0;border:2px solid #141414;box-shadow:4px 4px 0 #0004;z-index:3;font-size:12px}
+#chat button{min-height:34px;padding:4px 10px}#chat input{min-height:34px;padding:4px 8px}
+#log{height:min(120px,22vh);overflow:auto}
+body:has(#chat:not([hidden])) #feed{display:none}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="top"><div id="goal"></div><div id="info"></div></div>
@@ -32,8 +35,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated
 <p class="dim">Tap the ground to walk. Tap a thing to use it. Arrows / WASD and Space also work.</p>
 </form></div>
 <div class="over" id="dlg" hidden><div class="card" id="box"></div></div>
-<div class="over" id="chat" hidden><div class="card"><h2>The portal</h2><div id="log"></div>
-<form class="row" id="cf"><input id="ci" maxlength="140" placeholder="say something"><button>Send</button></form>
-<button id="cx">Close</button></div></div>
+<div id="chat" hidden><div class="row" style="justify-content:space-between"><b>portal chat</b><button id="cx" aria-label="close chat">x</button></div><div id="log"></div>
+<form class="row" id="cf"><input id="ci" maxlength="140" placeholder="say something"><button>Send</button></form></div>
 <script src="config.js"></script><script src="net.js"></script><script src="art.js"></script><script src="game.js"></script>
 </body></html>
