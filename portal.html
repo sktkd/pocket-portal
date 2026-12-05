@@ -20,7 +20,7 @@ let net;function paint(){if(!net)return;
  if(h!==$('log').dataset.h){$('log').dataset.h=h;$('log').innerHTML=h||'<p class="dim">The portal is quiet.</p>';$('log').scrollTop=1e6}}
 net=Portal.connect(me.code,paint,s=>$('st').textContent='world '+me.code+', '+s);
 // the portal counts as being online
-function beat(){if(!document.hidden)net.update({['players/'+me.id]:{name:me.name,color:me.color,x:-999,y:-999,t:net.stamp}})}
+function beat(){if(!document.hidden)net.update({['players/'+me.id]:{name:me.name,color:me.color,look:me.look||null,x:-999,y:-999,t:net.stamp}})}
 beat();setInterval(beat,5000);setInterval(paint,2000);
 $('f').onsubmit=e=>{e.preventDefault();net.say(me.name,$('i').value);$('i').value='';paint()};
 </script></body></html>
