@@ -162,7 +162,7 @@ function nearby(){const[x,y]=tile();
  return t&&{label:{granny:'Talk',sign:'Read',house:'Knock',tree:'Chop',rock:'Collect stone',apple:'Pick apple',horse:'Pet horse',frog:'Talk to frog',shroom:'Greet '+t.c,lonely:'Talk to tree',gate:'Inspect',pillar:'Look',mural:'Look',bell:'Ring '+t.c,moon:'Look'}[t.type],fn:()=>use(t)}}
 
 function step(dt){
- if(!$('dlg').hidden||!$('chat').hidden)return P.moving=false;
+ if(!$('dlg').hidden)return P.moving=false;
  const sp=(P.riding?130:68)*dt;let dx=(keys.arrowright||keys.d||0)-(keys.arrowleft||keys.a||0),dy=(keys.arrowdown||keys.s||0)-(keys.arrowup||keys.w||0);
  P.moving=false;
  if(dx||dy){path=[];target=null;
@@ -257,7 +257,10 @@ function changed(s){S=s;if(!net)return;const mine=(s.players||{})[me.id];if(mine
  if(seen)m.filter(x=>!seen.has(x.m+x.n)&&x.n!=me.name).forEach(x=>toast(x.n+': '+x.m));
  seen=new Set(m.map(x=>x.m+x.n));if(!$('chat').hidden)chatPaint()}
 $('act').onclick=()=>act&&act.fn();
-$('chatb').onclick=()=>{$('chat').hidden=false;chatPaint()};$('cx').onclick=()=>$('chat').hidden=true;
+$('chatb').onclick=()=>{$('chat').hidden=!$('chat').hidden;chatPaint()};$('cx').onclick=()=>{$('ci').blur();$('chat').hidden=true};
+/* keep the chat box above the phone keyboard */
+const vv=window.visualViewport,lift=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);$('chat').style.bottom=k>80?k+8+'px':''};
+if(vv){vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}
 $('cf').onsubmit=e=>{e.preventDefault();net.say(me.name,$('ci').value);$('ci').value='';chatPaint()};
 $('menub').onclick=menu;
 $('nm').value=me.name;$('cd').value=Portal.query.get('world')||me.code;
