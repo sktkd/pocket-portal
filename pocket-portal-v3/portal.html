@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Portal">
+<title>Portal</title><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=3">
+<style>main{height:100dvh;display:flex;flex-direction:column;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto}
+#chat{flex:1}a{color:inherit}</style></head><body>
+<main><div class="row" style="justify-content:space-between"><h1>Portal</h1><a href="index.html">enter world</a></div>
+<div id="chat"></div><p class="dim" id="st"></p></main>
+<script src="config.js"></script><script src="net.js?v=3"></script><script src="chat.js?v=3"></script>
+<script>
+const $=id=>document.getElementById(id),me=Portal.me();
+if(!me.name)me.name=(prompt('Your name?')||'friend').slice(0,12);
+me.code=Portal.cleanCode(Portal.query.get('world')||me.code);Portal.save(me);
+let net,ui;
+net=Portal.connect(me.code,()=>ui&&ui.paint(),s=>$('st').textContent='world '+me.code+', '+s);
+ui=ChatUI($('chat'),()=>net,me,{onUnread:n=>document.title=n?`(${n}) Portal`:'Portal'});
+// the portal counts as being online; it only places you off the map if you are not already in the world
+function beat(){if(document.hidden)return;const old=(net.state.players||{})[me.id],inWorld=old&&old.x>=0&&net.now()-old.t<8000;
+ net.presence(Object.assign({name:me.name,color:me.color,look:me.look||null,t:net.stamp},inWorld?{}:{x:-999,y:-999}))}
+setTimeout(beat,700);setInterval(beat,5000);
+const vv=window.visualViewport;if(vv)vv.addEventListener('resize',()=>document.querySelector('main').style.height=vv.height+'px');
+</script></body></html>

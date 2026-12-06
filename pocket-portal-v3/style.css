@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Roboto+Mono:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:13px/1.45 'Roboto Mono',monospace;background:#fff;color:#141414;height:100dvh;overflow:hidden;touch-action:manipulation}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.05}
+h1{font-size:38px}h2{font-size:26px}
+button,input{font:inherit;color:inherit;border:2px solid #141414;background:#fff;padding:9px 12px;border-radius:0;min-height:42px}
+button{cursor:pointer;box-shadow:3px 3px 0 #141414}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
+input{width:100%;font-size:16px}
+.card{background:#fff;border:2px solid #141414;box-shadow:5px 5px 0 #14141433;padding:16px;display:flex;flex-direction:column;gap:11px}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}
+.over{position:fixed;inset:0;background:#fffd;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
+.over .card{width:100%;max-width:360px;max-height:94dvh;overflow:auto}
+.dim{color:#777;font-size:11px}
+.msg{overflow-wrap:anywhere}.msg b{margin-right:6px}
+
+/* messenger */
+.msgr{display:flex;flex-direction:column;gap:0;background:#fff;border:2px solid #141414;min-height:0;position:relative;font-size:13px}
+.msgr header{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 6px;border-bottom:2px solid #141414}
+.msgr header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msgr header span{display:flex;gap:6px}
+.msgr header button,.msgr .ctx button{min-height:30px;padding:2px 8px;font-size:11px;box-shadow:none}
+.msgr .q{border:0;border-bottom:2px solid #141414;min-height:34px}
+.msgr .list{flex:1;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:4px;background:#f3f1ea;min-height:60px;overscroll-behavior:contain}
+.msgr .day{align-self:center;font-size:10px;color:#777;padding:4px}
+.msgr .row_{display:flex;flex-direction:column;align-items:flex-start}.msgr .row_.me{align-items:flex-end}
+.msgr .b{max-width:85%;background:#fff;border:1.5px solid #141414;border-radius:12px 12px 12px 2px;padding:5px 9px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;touch-action:pan-y;transition:background .3s}
+.msgr .me .b{background:#dcefff;border-radius:12px 12px 2px 12px}.msgr .b.flash{background:#ffe9a0}
+.msgr .b p{white-space:pre-wrap}.msgr .b p.gone{color:#999;font-style:italic}.msgr .b em{display:block;font-size:10px;font-weight:700;font-style:normal;color:#7a45c0}
+.msgr .b small{display:block;text-align:right;font-size:9px;color:#777}
+.msgr blockquote{border-left:3px solid #7a45c0;background:#0000000a;padding:2px 6px;margin-bottom:3px;font-size:11px;max-height:34px;overflow:hidden;cursor:pointer}
+.msgr .reacts{margin-top:-5px;background:#fff;border:1.5px solid #141414;border-radius:10px;padding:0 6px;font-size:11px;z-index:1}
+.msgr .typing{font-size:10px;color:#777;padding:0 8px;min-height:0}
+.msgr .down{position:absolute;right:8px;bottom:60px;min-height:28px;padding:2px 8px;font-size:10px}
+.msgr .ctx{display:flex;gap:8px;align-items:center;border-top:2px solid #141414;padding:4px 6px;font-size:11px}.msgr .ctx div{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.msgr form{display:flex;gap:6px;padding:6px;border-top:2px solid #141414;align-items:flex-end}
+.msgr textarea{flex:1;min-width:0;font:16px/1.35 'Roboto Mono',monospace;border:2px solid #141414;padding:6px 8px;resize:none;height:38px;border-radius:0}
+.msgr form button{min-height:38px;padding:6px 10px}
+.msgr .sheet{position:absolute;inset:auto 0 0 0;background:#fff;border-top:2px solid #141414;padding:8px;display:flex;flex-direction:column;gap:6px;z-index:4;max-height:100%;overflow:auto}
+.msgr .sheet button{min-height:34px;padding:5px}.msgr .sheet .emos{display:flex;gap:5px}.msgr .sheet .emos button{flex:1;font-size:17px;padding:2px}.msgr .sheet .emos .on{background:#ffe9a0}
+.msgr .empty{margin:auto;color:#999}

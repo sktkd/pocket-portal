@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>PocketPortal</title><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=3">
+<style>
+#cols,#box .ed{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cols canvas,#box .ed canvas{grid-column:1/-1;justify-self:center}
+#cols button,.ed button{font-size:11px;padding:6px}
+#box>*{flex:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+#top{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#goal,#info{background:#fff;border:2px solid #141414;padding:7px 9px}
+#goal:empty,#info:empty{display:none}
+#info{font-size:11px;align-self:flex-start;padding:3px 7px}
+#bar{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between;align-items:flex-end}
+#act{margin-left:auto;max-width:60%}
+#feed{position:fixed;left:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:80%;pointer-events:none;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+#feed div{background:#fffe;border:1px solid #141414;padding:2px 7px;font-size:12px}
+#chat{position:fixed;left:8px;bottom:calc(64px + env(safe-area-inset-bottom));width:min(300px,84vw);height:min(290px,40dvh);box-shadow:4px 4px 0 #0004;z-index:3}
+#chat.tall{width:min(420px,calc(100vw - 16px));height:min(640px,76dvh)}
+body:has(#chat:not([hidden])) #feed{display:none}
+#mini{align-self:flex-end;pointer-events:auto;width:60px;height:94px;image-rendering:pixelated;border:2px solid #141414;opacity:.9;cursor:pointer}
+#stick{position:fixed;width:76px;height:76px;margin:-38px;border-radius:50%;border:2px solid #fff;background:#1416;pointer-events:none;z-index:2}#stick i{position:absolute;left:21px;top:21px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #141414}
+#act{min-height:54px;min-width:96px}
+#battle{position:fixed;inset:0;z-index:6;background:linear-gradient(#bfe4f4 0 38%,#a8d97a 38% 66%,#fff 66%);display:flex;flex-direction:column;overflow:auto}
+#battle .stage{flex:1;display:flex;flex-direction:column;justify-content:space-around;max-width:460px;width:100%;margin:auto;padding:12px;min-height:300px}
+#battle .mon{display:flex;align-items:center;justify-content:space-between;gap:8px}#battle .mon.you{flex-direction:row-reverse}
+#battle canvas{width:132px;height:132px;image-rendering:pixelated}
+#battle .plate{background:#fff;border:2px solid #141414;box-shadow:4px 4px 0 #0003;padding:6px 8px;flex:1;max-width:220px}#battle .plate i{display:inline-block;margin-left:6px;padding:0 5px;color:#fff;font-style:normal;font-size:10px}
+#battle .hp{height:9px;border:2px solid #141414;margin:4px 0}#battle .hp s{display:block;height:100%;transition:width .4s}
+#battle .say{background:#fff;border-top:2px solid #141414;padding:8px 12px;min-height:66px;font-size:12px}
+#battle .moves{background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}#battle button{font-size:12px;min-height:48px}#battle button:disabled{opacity:.45;box-shadow:none}
+@media (max-height:620px){#mini{display:none}#battle canvas{width:96px;height:96px}}
+@media (max-height:480px){#battle .stage{min-height:0;padding:4px 12px;gap:4px}#battle canvas{width:72px;height:72px}#battle .say{min-height:0;padding:4px 12px}#battle .moves{grid-template-columns:1fr 1fr 1fr;gap:6px;padding:4px 12px 10px}#battle button{min-height:34px;padding:4px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="top"><div id="goal"></div><div id="info"></div></div>
+<div id="feed"></div>
+<div id="bar"><button id="chatb">Chat</button><button id="menub">Menu</button><button id="act" hidden></button></div>
+<div class="over" id="join"><form class="card" id="jf">
+<h1>PocketPortal</h1><p>A tiny world with a window into your friend's.</p>
+<input id="nm" placeholder="your name" maxlength="12" required>
+<label class="dim">world code (same code = same world)<input id="cd" maxlength="24"></label>
+<div id="cols"></div>
+<button>Step through</button>
+<p class="dim">Tap to walk, or press and drag anywhere to steer. Tap a thing to use it.</p>
+</form></div>
+<div class="over" id="dlg" hidden><div class="card" id="box"></div></div>
+<div id="chat" hidden></div>
+<script src="config.js"></script><script src="net.js?v=3"></script><script src="art.js?v=3"></script><script src="critters.js?v=3"></script><script src="chat.js?v=3"></script><script src="region.js?v=3"></script><script src="game.js?v=3"></script><script src="battle.js?v=3"></script><script src="adventure.js?v=3"></script>
+<script>if(me.name&&!Portal.query.has('ask'))$('jf').requestSubmit();</script>
+</body></html>
